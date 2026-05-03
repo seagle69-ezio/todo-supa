@@ -171,7 +171,9 @@ export default function Home() {
       {initialLoading ? (
         <Typography>Yükleniyor...</Typography>
       ) : !user ? (
-        <Card sx={{ p: 3 }}>
+        <Card sx={{ width: '100%',     
+          maxWidth: 500,     
+          mx: 'auto' }}>
           <Button href="/auth" variant="contained">
             Giriş Yap
           </Button>
@@ -179,11 +181,13 @@ export default function Home() {
       ) : (
         <Card
           sx={{
-            width: 520,
-            maxWidth: "100%",
-            p: 3,
-            bgcolor: "#0b1220",
-            border: "1px solid #1e3a8a",
+            width: "100%",       
+    maxWidth: 520,       
+    mx: "auto",          
+    p: { xs: 2, sm: 3 },
+    bgcolor: "#0b1220",
+    border: "1px solid #1e3a8a",
+    boxSizing: "border-box"
           }}
         >
           {/* HEADER */}
