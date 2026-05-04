@@ -271,32 +271,49 @@ export default function Home() {
                   </IconButton>
 
                   {isEditing ? (
-                    <TextField
-                      size="small"
-                      value={editValue}
-                      autoFocus
-                      onChange={(e) => setEditValue(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") saveEdit(todo);
-                        if (e.key === "Escape") cancelEdit();
-                      }}
-                      sx={{ flex: 1 }}
-                    />
-                  ) : (
-                    <Typography
-                      sx={{
-                        flex: 1,
-                        textDecoration: todo.done
-                          ? "line-through"
-                          : "none",
-                        opacity: todo.done ? 0.55 : 1,
-                        cursor: "pointer",
-                      }}
-                      onClick={() => toggleTodo(todo)}
-                    >
-                      {todo.title}
-                    </Typography>
-                  )}
+  <TextField
+    size="small"
+    value={editValue}
+    autoFocus
+    onChange={(e) => setEditValue(e.target.value)}
+    onKeyDown={(e) => {
+      if (e.key === "Enter") saveEdit(todo);
+      if (e.key === "Escape") cancelEdit();
+    }}
+    sx={{ 
+      flex: 1,
+      "& .MuiOutlinedInput-root": {
+        backgroundColor: "transparent", // Beyaz arka planı kaldırdık
+        color: "#ffffff",              // Yazıyı beyaz yaptık
+        borderRadius: "8px",           // Kenarları hafif yuvarladık
+        "& fieldset": {
+          borderColor: "rgba(56, 189, 248, 0.5)", // İnce mavi kenarlık
+        },
+        "&:hover fieldset": {
+          borderColor: "#38bdf8",      // Üzerine gelince parlasın
+        },
+        "&.Mui-focused fieldset": {
+          borderColor: "#38bdf8",      // Tıklanınca parlasın
+        }
+      },
+      "& input": {
+        padding: "4px 8px",            // İç boşluğu daralttık
+      }
+    }}
+  />
+) : (
+  <Typography
+    sx={{
+      flex: 1,
+      textDecoration: todo.done ? "line-through" : "none",
+      opacity: todo.done ? 0.55 : 1,
+      cursor: "pointer",
+    }}
+    onClick={() => toggleTodo(todo)}
+  >
+    {todo.title}
+  </Typography>
+)}
 
                   {isEditing ? (
                     <>
